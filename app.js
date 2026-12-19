@@ -7,6 +7,9 @@
   const pages = [...slides.children];
   const dial = $("dial");
   let page = 0;
+  // 구글 사이트 도구·앱스 스크립트처럼 다른 페이지 안(틀)에 들어가 있으면 앱은 새 탭으로 열어요
+  let FRAMED = false;
+  try { FRAMED = self !== top; } catch (e) { FRAMED = true; }
 
   /* ── 단계 점 ── */
   pages.forEach((_, i) => {
@@ -32,7 +35,7 @@
     pages[pages.length - 1].classList.toggle("show", last);
     openDial(last);
     // 주소 끝에 #apps를 붙여 두면, 앱에 갔다가 '뒤로'로 돌아와도 이 화면이 바로 나와요
-    history.replaceState(null, "", last ? "#apps" : location.pathname + location.search);
+    try { history.replaceState(null, "", last ? "#apps" : location.pathname + location.search); } catch (e) {}
     if (last) { nudge(); fitTalks(); }
   }
   /* 말풍선이 다이얼에 가리면 그 말풍선은 숨겨요 (반쯤 잘려 보이지 않게) */
@@ -70,6 +73,7 @@
     const a = document.createElement("a");
     a.className = "talk";
     a.href = app.path;
+    if (FRAMED) { a.target = "_blank"; a.rel = "noopener"; }
     const img = document.createElement("img");
     img.src = app.icon; img.alt = "";
     a.append(img, document.createTextNode(text));
@@ -82,6 +86,7 @@
     const a = document.createElement("a");
     a.className = "app";
     a.href = app.path;
+    if (FRAMED) { a.target = "_blank"; a.rel = "noopener"; }
     a.setAttribute("aria-label", app.name + " (" + app.subject + ")");
     a.innerHTML = '<span class="pic"><img alt="" draggable="false"></span><span class="nm"></span>';
     a.querySelector("img").src = app.icon;
@@ -236,7 +241,7 @@
   addEventListener("pageshow", (e) => { if (e.persisted) layout(); });
 
   // 서비스 워커는 이 페이지(index.html)만 맡아요. 사이트 전체(/)를 맡으면 class-quiz 앱들과 겹쳐요.
-  if ("serviceWorker" in navigator) {
+  if ("serviceWorker" in navigator && !window.ONE_FILE) {
     addEventListener("load", () => navigator.serviceWorker.register("sw.js", { scope: "./index.html" }).catch(() => {}));
   }
 })();
