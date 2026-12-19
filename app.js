@@ -54,7 +54,7 @@
   $("nextBtn").addEventListener("click", () => goTo(Math.min(page + 1, pages.length - 1)));
   $("skipBtn").addEventListener("click", () => goTo(pages.length - 1));
   addEventListener("keydown", (e) => {
-    if (e.target.closest && e.target.closest(".dial")) return;
+    if (e.target.closest && e.target.closest(".dial, .viewer")) return;
     if (e.key === "ArrowRight") goTo(Math.min(page + 1, pages.length - 1));
     if (e.key === "ArrowLeft") goTo(Math.max(page - 1, 0));
   });
@@ -258,6 +258,49 @@
       setTimeout(() => animateTo(home), 650);
     }, 700);
   }
+
+  /* ── 앱 보기 창 ──
+     앱을 누르면 이 페이지 위에 앱을 띄워요. 위쪽 '소개로 돌아가기'나 휴대폰의 뒤로 가기로 돌아와요.
+     (구글 사이트 도구처럼 다른 페이지 안에 들어가 있을 때는 지금처럼 새 탭으로 열어요) */
+  const viewer = $("viewer");
+  let frame = null, viewerPushed = false;
+  function openViewer(app, url) {
+    $("viewerName").textContent = app ? app.name : "";
+    $("viewerOpen").href = url;
+    // 앱을 열 때마다 새 틀을 만들고, 닫을 때 틀째 없애요 (앱 안에서 이동한 기록도 같이 지워져요)
+    frame = document.createElement("iframe");
+    frame.title = (app ? app.name : "앱") + " 화면";
+    frame.allow = "camera; microphone; fullscreen; autoplay; clipboard-write; screen-wake-lock";
+    frame.allowFullscreen = true;
+    frame.src = url;
+    viewer.appendChild(frame);
+    viewer.hidden = false;
+    document.body.classList.add("viewing");
+    try { history.pushState({ viewer: 1 }, ""); viewerPushed = true; } catch (e) { viewerPushed = false; }
+    $("viewerBack").focus();
+  }
+  function closeViewer() {
+    if (frame) { frame.remove(); frame = null; } // 카메라·소리도 함께 꺼져요
+    if (viewer.hidden) return;
+    viewer.hidden = true;
+    document.body.classList.remove("viewing");
+    layout();
+  }
+  $("viewerBack").addEventListener("click", () => {
+    const pushed = viewerPushed;
+    viewerPushed = false;
+    closeViewer();
+    if (pushed) history.back(); // 열 때 넣어 둔 기록 한 칸을 빼요
+  });
+  addEventListener("popstate", () => { viewerPushed = false; closeViewer(); });
+  $("viewerOpen").addEventListener("click", () => setTimeout(() => $("viewerBack").click(), 0));
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a.app, a.talk");
+    if (!a || FRAMED || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const app = APPS.find((x) => a.href === new URL(x.path, location.href).href);
+    openViewer(app, a.href);
+  });
 
   const startAtApps = location.hash === "#apps";
   if (startAtApps) {

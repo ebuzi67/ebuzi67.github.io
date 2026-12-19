@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json?v=1">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div class="phone">
@@ -88,6 +88,19 @@
   </nav>
 </div>
 
+<!-- 앱 보기 창: 앱을 이 페이지 위에 띄우고, 위쪽 막대의 버튼으로 소개 화면에 돌아와요 -->
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar">
+    <button class="viewer-back" id="viewerBack" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>소개로 돌아가기
+    </button>
+    <span class="viewer-name" id="viewerName"></span>
+    <a class="viewer-open" id="viewerOpen" href="#" target="_blank" rel="noopener">새 창으로 열기
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M10 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"/></svg>
+    </a>
+  </div>
+</div>
+
 <!-- 문의하기 창 -->
 <dialog class="sheet" id="askSheet" aria-labelledby="askTitle">
   <div class="sheet-grip" aria-hidden="true"></div>
@@ -112,6 +125,6 @@
 </dialog>
 
 <script src="apps.js?v=7"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
