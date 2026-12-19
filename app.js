@@ -31,6 +31,17 @@
     $("foot").classList.toggle("gone", last);
     pages[pages.length - 1].classList.toggle("show", last);
     openDial(last);
+    // 주소 끝에 #apps를 붙여 두면, 앱에 갔다가 '뒤로'로 돌아와도 이 화면이 바로 나와요
+    history.replaceState(null, "", last ? "#apps" : location.pathname + location.search);
+    if (last) { nudge(); fitTalks(); }
+  }
+  /* 말풍선이 다이얼에 가리면 그 말풍선은 숨겨요 (반쯤 잘려 보이지 않게) */
+  function fitTalks() {
+    const box = $("talks").getBoundingClientRect();
+    [...$("talks").children].forEach((t) => {
+      t.classList.remove("no-room");
+      if (t.getBoundingClientRect().bottom > box.bottom - 6) t.classList.add("no-room");
+    });
   }
   let scrollTimer;
   slides.addEventListener("scroll", () => {
@@ -44,7 +55,7 @@
     if (e.key === "ArrowRight") goTo(Math.min(page + 1, pages.length - 1));
     if (e.key === "ArrowLeft") goTo(Math.max(page - 1, 0));
   });
-  addEventListener("resize", () => { slides.scrollLeft = page * slides.clientWidth; layout(); });
+  addEventListener("resize", () => { slides.scrollLeft = page * slides.clientWidth; layout(); fitTalks(); });
 
   /* ── 3번 화면 말풍선 (누르면 그 앱으로) ── */
   const TALKS = [
@@ -85,15 +96,17 @@
   function layout() {
     const W = dial.clientWidth, H = dial.clientHeight;
     const cx = W / 2, cy = H - 61;
-    const R = Math.min(W / 2 - 44, 170);
+    const capH = $("nowApp").offsetHeight || 54;              // 설명 상자 높이
+    const R = Math.max(110, Math.min(W / 2 - 46, 170, H - 61 - 34 - capH - 16)); // 상자와 맨 위 아이콘 사이를 띄워요
     let best = 999, bestI = 0;
     items.forEach((el, i) => {
       const a = norm(i * STEP + rot);
-      const rad = a * 0.85 * Math.PI / 180; // 양 끝 아이콘이 화면 밖으로 나가지 않게 조금 모아요
+      const rad = a * Math.PI / 180;
       const x = cx + R * Math.sin(rad), y = cy - R * Math.cos(rad);
-      el.style.transform = "translate(" + (x - 38) + "px," + (y - 31) + "px)";
-      const vis = Math.abs(a) <= 100;
-      el.style.opacity = vis ? String(1 - Math.max(0, Math.abs(a) - 70) / 40) : "0";
+      el.style.transform = "translate(" + (x - 44) + "px," + (y - 32) + "px)";
+      const vis = Math.abs(a) <= 85;
+      el.style.opacity = vis ? String(Math.max(.3, 1 - Math.max(0, Math.abs(a) - 50) / 40)) : "0"; // 양 끝은 흐리게: 더 있다는 표시
+      el.classList.toggle("side", Math.abs(a) > 55);
       el.style.pointerEvents = vis ? "" : "none";
       el.tabIndex = dial.classList.contains("open") ? 0 : -1;
       if (Math.abs(a) < best) { best = Math.abs(a); bestI = i; }
@@ -105,7 +118,9 @@
       $("nowApp").innerHTML = "";
       const b = document.createElement("b"); b.textContent = app.name;
       const i = document.createElement("i"); i.textContent = " · " + app.subject;
-      $("nowApp").append(b, i, document.createElement("br"), document.createTextNode(app.desc));
+      const c = document.createElement("span"); c.className = "cnt"; c.textContent = (bestI + 1) + " / " + APPS.length;
+      const d = document.createElement("span"); d.className = "d"; d.textContent = app.desc;
+      $("nowApp").append(b, i, c, document.createElement("br"), d);
     }
   }
 
@@ -194,8 +209,31 @@
   $("askClose").addEventListener("click", () => sheet.close());
   sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); }); // 바깥을 누르면 닫기
 
-  setPage(0);
+  /* 다이얼을 처음 보여 줄 때 한 칸쯤 살짝 돌았다 돌아와서, 돌릴 수 있다는 걸 알려 줘요 */
+  let nudged = false;
+  function nudge() {
+    if (nudged || reduce) return;
+    nudged = true;
+    setTimeout(() => {
+      if (down || Math.abs(target - Math.round(target / STEP) * STEP) > .1) return;
+      const home = target;
+      animateTo(home - STEP * 0.6);
+      setTimeout(() => animateTo(home), 650);
+    }, 700);
+  }
+
+  const startAtApps = location.hash === "#apps";
+  if (startAtApps) {
+    nudged = true; // 돌아온 경우에는 흔들지 않아요
+    slides.style.scrollBehavior = "auto";
+    requestAnimationFrame(() => { slides.scrollLeft = (pages.length - 1) * slides.clientWidth; });
+    setPage(pages.length - 1);
+  } else {
+    setPage(0);
+  }
   layout();
+  // 뒤로 가기로 저장된 화면 그대로 돌아올 때도 다이얼 자리를 다시 맞춰요
+  addEventListener("pageshow", (e) => { if (e.persisted) layout(); });
 
   // 서비스 워커는 이 페이지(index.html)만 맡아요. 사이트 전체(/)를 맡으면 class-quiz 앱들과 겹쳐요.
   if ("serviceWorker" in navigator) {
