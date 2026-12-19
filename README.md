@@ -14,10 +14,11 @@
 | 문의하기 창의 자주 묻는 질문 | `apps.js`의 `FAQ` |
 | 구글 폼 주소 (넣으면 '문의 남기기' 버튼이 나타나요) | `apps.js`의 `CONTACT_FORM` |
 | 3번 화면 예시 말풍선 | `app.js`의 `TALKS` |
+| 첫 화면 그림 | `img/hero.webp` (가로 800px 정도 webp로 바꿔 넣어요) |
 | 색 4가지 | `style.css` 맨 위 |
 | 아이콘 | `python3 tools/make_icons.py icons` |
 
-고친 뒤에는 `sw.js`의 `CACHE` 숫자(`site-intro-v1`)를 하나 올려요.
+고친 뒤에는 `sw.js`의 `CACHE` 숫자(`site-intro-v2`)를 하나 올려요.
 다이얼에 앱을 넣거나 빼면 `sw.js`의 `FILES`에 그 앱 아이콘 주소도 넣거나 빼요.
 
 ## 지킬 것
