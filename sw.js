@@ -3,7 +3,7 @@
 // 같은 주소(ebuzi67.github.io)를 class-quiz와 함께 쓰므로 저장소 이름은 site-intro- 로 시작해요.
 // 이 파일만 맡아요. 인터넷이 되면 항상 새 버전을 받아 오고, 안 되면 저장해 둔 버전을 보여 줘요.
 // apps.js를 고치거나 파일을 넣고 빼면 CACHE 숫자를 하나 올려요.
-const CACHE = "site-intro-v3";
+const CACHE = "site-intro-v4";
 const FILES = [
   "./",
   "./index.html",

@@ -95,21 +95,47 @@ h2 { font-size: 26px; }
 /* 2. 쓰는 순서 + 장점 */
 .flow { list-style: none; margin: 14px 0 12px; padding: 0; display: flex; align-items: flex-start; justify-content: center; gap: 4px; width: 100%; }
 .flow li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; width: 76px; }
-.flow .arrow { width: 26px; height: 2px; margin-top: 22px; background: repeating-linear-gradient(90deg, #b9dcd8 0 5px, transparent 5px 9px); position: relative; }
+.flow .arrow { width: 26px; height: 2px; background: repeating-linear-gradient(90deg, #b9dcd8 0 5px, transparent 5px 9px); position: relative; }
 .flow .arrow::after { content: ""; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left-color: #b9dcd8; }
-.node { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 6px 16px rgba(30,42,56,.10); }
-.node svg { width: 24px; height: 24px; fill: none; stroke: var(--mint); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.node.hot { background: var(--grad); }
-.node.hot svg { stroke: #fff; fill: #fff; }
+/* 말랑한 입체 타일 (첫 화면 그림의 아이콘 느낌) */
+.t-blue   { --c1: #6ec3ff; --c2: #2f80ed; --sh: 47, 128, 237; }
+.t-violet { --c1: #c3b4ff; --c2: #8b6cf6; --sh: 139, 108, 246; }
+.t-mint   { --c1: #5eead4; --c2: #14b8a6; --sh: 20, 184, 166; }
+.t-green  { --c1: #86efac; --c2: #22c55e; --sh: 34, 197, 94; }
+.t-orange { --c1: #ffc078; --c2: #ff7a45; --sh: 255, 122, 69; }
+.node, .b-icon {
+  display: grid; place-items: center; flex: none;
+  border-radius: 32%;
+  background: linear-gradient(160deg, var(--c1) 0%, var(--c2) 85%);
+  box-shadow:
+    inset 0 3px 2px rgba(255,255,255,.55),      /* 위쪽 반짝임 */
+    inset 0 -4px 6px rgba(0,0,0,.12),           /* 아래쪽 두께 */
+    0 8px 16px rgba(var(--sh), .35);            /* 색 그림자 */
+  position: relative;
+}
+.node::before, .b-icon::before { /* 왼쪽 위 빛 */
+  content: ""; position: absolute; left: 14%; top: 10%; width: 38%; height: 22%;
+  border-radius: 99px; background: rgba(255,255,255,.45); filter: blur(1px); transform: rotate(-18deg);
+}
+.node svg, .b-icon svg {
+  position: relative; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 2px 1px rgba(0,0,0,.18));
+}
+.node { width: 50px; height: 50px; }
+.node svg { width: 25px; height: 25px; }
+.node.t-mint svg path { fill: #fff; }
+.flow .arrow { margin-top: 24px; }
+.flow li:nth-child(1) .node { transform: rotate(-6deg); }
+.flow li:nth-child(5) .node { transform: rotate(6deg); }
+.b-icon { width: 42px; height: 42px; }
+.b-icon svg { width: 22px; height: 22px; }
+
 .benefits { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 8px; text-align: left; }
-.benefits li { display: flex; gap: 14px; align-items: center; background: var(--card); border-radius: 18px; padding: 10px 14px; box-shadow: 0 4px 14px rgba(30,42,56,.06); }
+.benefits li { display: flex; gap: 14px; align-items: center; background: linear-gradient(180deg, #fff, #fbfefe); border: 1px solid #eef5f6; border-radius: 20px; padding: 10px 14px; box-shadow: 0 6px 18px rgba(30,42,56,.07), inset 0 -2px 0 rgba(30,42,56,.03); }
 .benefits b { display: block; font-size: 16.5px; }
 .benefits small { display: block; color: var(--dim); font-size: 13.5px; line-height: 1.4; margin-top: 2px; }
 .b-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
 .b-icon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.b-icon.mint { background: var(--mint); }
-.b-icon.violet { background: var(--violet); }
-.b-icon.coral { background: var(--coral); }
 
 /* 3. 말풍선 예시 */
 .talks { position: relative; width: 100%; flex: 1; min-height: 0; margin-top: 12px; }
@@ -230,6 +256,11 @@ h2 { font-size: 26px; }
   .flow { margin: 10px 0 8px; }
 }
 
+/* 아주 작은 휴대폰(아이폰 SE 1세대 등)에서는 카드 설명을 숨겨요 */
+@media (max-height: 620px) {
+  .benefits small { display: none !important; }
+}
+
 /* 작은 휴대폰(아이폰 SE 등): 설명을 줄이고 다이얼도 조금 작게 */
 @media (max-height: 720px) {
   .bar { padding-top: 12px; }
@@ -237,7 +268,7 @@ h2 { font-size: 26px; }
   .eyebrow { margin-top: 2px; font-size: 14px; }
   .lead { font-size: 17px; margin-top: 8px; }
   .hero { margin-top: 2px; }
-  .benefits small { display: none; }
+  .benefits small { font-size: 12.5px; }
   .benefits li { padding: 9px 12px; }
   .b-icon { width: 34px; height: 34px; }
   .b-icon svg { width: 18px; height: 18px; }
