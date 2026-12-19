@@ -18,7 +18,7 @@
 | 색 4가지 | `style.css` 맨 위 |
 | 아이콘 | `python3 tools/make_icons.py icons` |
 
-고친 뒤에는 `sw.js`의 `CACHE` 숫자(`site-intro-v8`)를 하나 올리고, `index.html`에서 파일을 부르는 `?v=6` 숫자도 똑같이 올려요. 그래야 브라우저가 예전 파일을 쓰지 않아요.
+고친 뒤에는 `sw.js`의 `CACHE` 숫자(`site-intro-v9`)를 하나 올리고, `index.html`에서 파일을 부르는 `?v=6` 숫자도 똑같이 올려요. 그래야 브라우저가 예전 파일을 쓰지 않아요.
 다이얼에 앱을 넣거나 빼면 `sw.js`의 `FILES`에 그 앱 아이콘 주소도 넣거나 빼요.
 
 ## 지킬 것

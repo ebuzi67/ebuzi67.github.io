@@ -22,7 +22,7 @@ APPS.forEach((a) => { a.icon = a.path + "icons/icon-192.png"; });
 // 따옴표 안에 붙여 넣어요. 비워 두면 문의 칸은 숨기고 자주 묻는 질문만 보여 줘요.
 // 웹 앱 코드는 apps-script/문의접수.gs 에 있어요.
 // ─────────────────────────────────────────────
-const CONTACT_URL = "";
+const CONTACT_URL = "https://script.google.com/macros/s/AKfycbykn3k60c3HUdy33Z5BXkDZ0WsM0tjSUU4GdFBYsO2X4cpB_guDxLRYwUM1XiL8eDTO2A/exec";
 
 // 자주 묻는 질문: [질문, 답]
 const FAQ = [
