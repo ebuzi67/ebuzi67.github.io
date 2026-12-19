@@ -12,13 +12,13 @@
 |---|---|
 | 다이얼에 놓을 앱, 교과, 한 줄 설명 | `apps.js`의 `APPS` |
 | 문의하기 창의 자주 묻는 질문 | `apps.js`의 `FAQ` |
-| 구글 폼 주소 (넣으면 '문의 남기기' 버튼이 나타나요) | `apps.js`의 `CONTACT_FORM` |
+| 문의 웹 앱 주소 (넣으면 문의 칸이 나타나요, 코드는 `apps-script/문의접수.gs`) | `apps.js`의 `CONTACT_URL` |
 | 3번 화면 예시 말풍선 | `app.js`의 `TALKS` |
 | 첫 화면 그림 | `img/hero.webp` (가로 800px 정도 webp로 바꿔 넣어요) |
 | 색 4가지 | `style.css` 맨 위 |
 | 아이콘 | `python3 tools/make_icons.py icons` |
 
-고친 뒤에는 `sw.js`의 `CACHE` 숫자(`site-intro-v7`)를 하나 올리고, `index.html`에서 파일을 부르는 `?v=6` 숫자도 똑같이 올려요. 그래야 브라우저가 예전 파일을 쓰지 않아요.
+고친 뒤에는 `sw.js`의 `CACHE` 숫자(`site-intro-v8`)를 하나 올리고, `index.html`에서 파일을 부르는 `?v=6` 숫자도 똑같이 올려요. 그래야 브라우저가 예전 파일을 쓰지 않아요.
 다이얼에 앱을 넣거나 빼면 `sw.js`의 `FILES`에 그 앱 아이콘 주소도 넣거나 빼요.
 
 ## 지킬 것

@@ -206,8 +206,40 @@
     d.append(sm, p);
     $("faq").appendChild(d);
   });
-  if (CONTACT_FORM) $("askLink").href = CONTACT_FORM;
-  else $("askBox").hidden = true;
+  /* 문의 칸: 앱스 스크립트 웹 앱(CONTACT_URL)으로 보내요 */
+  const form = $("askForm"), msg = $("askMsg"), send = $("askSend");
+  if (!CONTACT_URL) $("askBox").hidden = true;
+  $("askOpen").addEventListener("click", () => {
+    form.hidden = false;
+    $("askOpen").hidden = true;
+    $("askOpen").setAttribute("aria-expanded", "true");
+    form.elements.name.focus();
+  });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = form.elements;
+    if (!f.name.value.trim() || !f.message.value.trim()) {
+      msg.className = "ask-msg bad";
+      msg.textContent = "이름과 문의 내용을 적어 주세요.";
+      (f.name.value.trim() ? f.message : f.name).focus();
+      return;
+    }
+    send.disabled = true; send.textContent = "보내는 중…";
+    msg.className = "ask-msg"; msg.textContent = "";
+    try {
+      const res = await fetch(CONTACT_URL, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.reason || "fail");
+      form.reset();
+      msg.className = "ask-msg good";
+      msg.textContent = "잘 받았어요. 고맙습니다! 연락처를 남기셨다면 답장을 드릴게요.";
+    } catch (err) {
+      msg.className = "ask-msg bad";
+      msg.textContent = "보내지 못했어요. 인터넷 연결을 확인하고 잠시 뒤 다시 눌러 주세요.";
+    } finally {
+      send.disabled = false; send.textContent = "보내기";
+    }
+  });
   function openAsk() {
     if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", "");
   }

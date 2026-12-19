@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json?v=1">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div class="phone">
@@ -96,12 +96,22 @@
   <div class="faq" id="faq"></div>
   <div class="ask-box" id="askBox">
     <p>찾는 답이 없나요? 사용 방법, 오류, 새 앱 아이디어 모두 좋아요.</p>
-    <a class="ask-btn" id="askLink" href="#" target="_blank" rel="noopener">문의 남기기</a>
+    <button class="ask-btn" id="askOpen" type="button" aria-expanded="false" aria-controls="askForm">문의 남기기</button>
+    <form class="ask-form" id="askForm" hidden novalidate>
+      <label><span>이름 <b>*</b></span><input name="name" maxlength="30" autocomplete="name" required></label>
+      <label><span>연락처 <small>(선택)</small></span><input name="contact" maxlength="100" autocomplete="email" placeholder="답장이 필요할 때만 적어 주세요"></label>
+      <label><span>문의 내용 <b>*</b></span><textarea name="message" maxlength="1000" rows="4" required></textarea></label>
+      <!-- 사람에게는 안 보이는 칸: 자동 프로그램만 채워요 -->
+      <label class="trap" aria-hidden="true">웹사이트<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="ask-note">보낸 내용은 선생님의 구글 시트에만 저장돼요.</p>
+      <button class="ask-btn" id="askSend" type="submit">보내기</button>
+      <p class="ask-msg" id="askMsg" role="status" aria-live="polite"></p>
+    </form>
   </div>
   <button class="sheet-close" id="askClose" type="button">닫기</button>
 </dialog>
 
-<script src="apps.js?v=5"></script>
-<script src="app.js?v=7"></script>
+<script src="apps.js?v=6"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
